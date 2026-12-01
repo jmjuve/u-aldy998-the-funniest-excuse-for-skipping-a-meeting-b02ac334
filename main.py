@@ -19,6 +19,8 @@ def main():
             f"Entry must be 1-{MAX_CHARS} non-whitespace characters, "
             f"got {len(ENTRY)}"
         )
+    if "\n" in ENTRY or "\r" in ENTRY:
+        raise ValueError("Entry must be a single line, no line breaks")
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR")
     if out_dir:
         out_path = Path(out_dir) / "entry.txt"
